@@ -1,5 +1,7 @@
 package pe.edu.uni.demoreceta;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,7 +17,7 @@ public class ControllerFnrc {
     JmsTemplate jmsTemplate;
 
     @PostMapping("/enviar-fnrc")
-    public RecetaMedica enviar(@RequestBody RecetaMedica receta) {
+    public Map<String, Object> enviar(@RequestBody Map<String, Object> receta) {
         ObjectMapper om = new ObjectMapper();
         String json = om.writeValueAsString(receta);
         jmsTemplate.convertAndSend("fnrc", json);
